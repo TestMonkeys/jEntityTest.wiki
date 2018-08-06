@@ -1,5 +1,3 @@
-# JEntityTest Model Definition
-
 JEntityTest can be used with models that are respecting the standard pojo format, of having a private field with public getter/setter. The model can further be extended by annotations that define how the comparison will be performed.
 
 Annotations can be placed either on the field or on it's getter method. The annotations and their parameters are explained [here](https://github.com/TestMonkeys/jEntityTest/wiki/JEntityTest-comparison-strategies).  Below is an extended example of a model:
