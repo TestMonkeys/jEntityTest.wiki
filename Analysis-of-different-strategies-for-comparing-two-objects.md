@@ -35,7 +35,7 @@ In this case we can use a simel assertEquals on the two instances, and we'll get
 
 **cons:** there is no guarantee the equal method will be updated when adding new fields; on a failure - we won't get the detailed info about which field was not as expected.
 
-##JEntityTest
+## JEntityTest
 JEntityTest solves the issues from the previous strategies by providing a configurable mechanism of comparison, that first inspects the objects, and compares them at field level, afterwards generating a full report on the mismatched fields. Furthermore in the event of the model being enhanced - it will automatically pick the new fields for comparison.
 
 simple usage example:
