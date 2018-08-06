@@ -1,0 +1,1 @@
+# JEntityTest comparison strategies
