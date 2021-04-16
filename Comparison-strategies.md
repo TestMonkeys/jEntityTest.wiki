@@ -33,10 +33,18 @@ public class Model{
 
 
 # StringComparison
-The string comparison strategy allows custom comparison for String fields, specifically it contains three parameters:
-* boolean caseSensitive (default true) - if set to false - will ignore the case while comparing the strings
-* boolean trim (default false) - if set to true - will trim both strings before comparison
-* char[] ignoreCharacters (default {}) - will remove any occurance of the specified characters before comparison.
+The string comparison strategy allows custom comparison for String fields by allowing you to choose if it is case sensitive, trim before compare or ignore certain characters
+
+| Annotation  | Yaml Strategy Name  | 
+| ----------- | -------             |
+|```@StringComparison```| StringComparison| 
+
+You can customize the strategy using the parameters:
+| Parameter  | type  | default | note |
+| ----------- | ------- | ---- | ---- |
+| caseSensitive | boolean | true | if set to false - will ignore the case while comparing the strings |
+| trim          | boolean | false | if set to true - will trim both strings before comparison |
+| ignoreCharacters | char[] | empty | will ignore any occurrence of the specified characters before comparison |
 
 This comparison strategy is useful for cases when the actual field might be altered, to contain newLine characters, or contains additional spaces before or after.
 
@@ -55,9 +63,17 @@ public class Model{
 
 
 # DateTimeComparison
-DateTime comparison allows setting an allowed delta between the values. This can be useful when checking timestamps created on server, by setting the delta to a few seconds. It can be customized with the following parameters:
-* int delta (default 0) - delta value
-* ChronoUnit unit (default ChronoUnit.SECONDS) - delta unit
+DateTime comparison allows setting an allowed delta between the values. This can be useful when checking timestamps created on server, by setting the delta to a few seconds.
+
+| Annotation  | Yaml Strategy Name  | 
+| ----------- | -------             |
+|```@DateTimeComparison```| DateTimeComparison| 
+
+You can customize the strategy using the parameters:
+| Parameter  | type  | default | note |
+| ----------- | ------- | ---- | ---- |
+| delta | int| 0 | maximum allowed difference between the actual and expected time |
+| unit| ChronoUnit | NANOS | time difference measuring unit, for yaml model the enum value should be used, like SECONDS, MINUTES, etc.. |
 
 # ChildEntityComparison
 In case the model contains a field that is itself a model - it must be annotated with `@ChildEntityComparison` so that JEntityTest can pick it up for comparison. In case the annotation is lacking - it will be compared by the standard equals method.
