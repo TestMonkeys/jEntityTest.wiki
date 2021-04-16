@@ -7,5 +7,5 @@ If you need more control, or find yourself needing a custom comparison/validatio
 # # Index
 
 1. [Analysis of different strategies for comparing two objects](https://github.com/TestMonkeys/jEntityTest/wiki/Analysis-of-different-strategies-for-comparing-two-objects)
-2. [JEntityTest Annotation based Model Definition](https://github.com/TestMonkeys/jEntityTest/wiki/JEntityTest-Annotation-based-Model-Definition)
-3. [JEntityTest comparison strategies](https://github.com/TestMonkeys/jEntityTest/wiki/JEntityTest-comparison-strategies)
+2. [Annotation based Model Definition](https://github.com/TestMonkeys/jEntityTest/wiki/Annotation-based-Model-Definition)
+3. [Comparison strategies](https://github.com/TestMonkeys/jEntityTest/wiki/Comparison-strategies)
