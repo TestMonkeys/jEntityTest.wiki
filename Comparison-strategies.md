@@ -1,5 +1,14 @@
 There are different comparison strategies that can be applied on a field, by using a specific annotation. Below is the complete list:
 
+# Index 
+
+* [Default Comparison](https://github.com/TestMonkeys/jEntityTest/wiki/Comparison-strategies#Default-Comparison)
+* [IgnoreComparison](https://github.com/TestMonkeys/jEntityTest/wiki/Comparison-strategies#IgnoreComparison)
+* [StringComparison](https://github.com/TestMonkeys/jEntityTest/wiki/Comparison-strategies#StringComparison)
+* [DateTimeComparison](https://github.com/TestMonkeys/jEntityTest/wiki/Comparison-strategies#DateTimeComparison)
+* [ChildEntityComparison](https://github.com/TestMonkeys/jEntityTest/wiki/Comparison-strategies#ChildEntityComparison)
+* [ChildEntityListComparison](https://github.com/TestMonkeys/jEntityTest/wiki/Comparison-strategies#ChildEntityListComparison)
+
 # Default Comparison
 If a field has no annotations defining the comparison strategy - a default strategy will be applied. 
 
