@@ -13,7 +13,12 @@ There are different comparison strategies that can be applied on a field, by usi
 If a field has no annotations defining the comparison strategy - a default strategy will be applied. 
 
 # IgnoreComparison
-By annotating a field with '@IgnoreComparison' - the comparison will completely ignore the field. This is useful on fields that are generated during object creation.
+
+the comparison will completely ignore the field. This is useful on fields that are generated during object creation.
+
+| Annotation  | Yaml Strategy Name  | 
+| ----------- | -------             |
+|```@IgnoreComparison```| IgnoreComparison| 
 
 Let's look at an example, a Model entity that has a token property, that is updated each time it is retrieved via API, there is no way to know what this value is, and it makes no difference when comparing an expected entity with the actual:
 ```java
