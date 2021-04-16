@@ -37,3 +37,12 @@ properties:
     comparisonStrategy:
       strategy: ChildEntityListComparison
 ```
+
+To load the model - use the following snippet as an example:
+```java
+InputStream inputStream = this.getClass()
+                .getClassLoader()
+                .getResourceAsStream("yamlComparisonModels/person.yaml");
+        EntityComparatorContext.getInstance().defineComparisonModel(inputStream);
+        inputStream.close();
+```
