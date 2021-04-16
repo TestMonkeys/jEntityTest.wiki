@@ -88,8 +88,40 @@ public class Model {
 | ```model.createdAt(LocalDateTime.now())```| ```model.createdAt(LocalDateTime.now().plusSeconds(6))```|Failed|
 
 # ChildEntityComparison
-In case the model contains a field that is itself a model - it must be annotated with `@ChildEntityComparison` so that JEntityTest can pick it up for comparison. In case the annotation is lacking - it will be compared by the standard equals method.
+Child Entity comparison allows for comparing model properties that are themselves models. 
+
+| Annotation  | Yaml Strategy Name  | 
+| ----------- | -------             |
+|```@ChildEntityComparison```| ChildEntityComparison | 
+
+The following example shows the usage scenario of a child entity comparison, where your model contains a property that itself would have one or more properties.
+```java
+public class Model {
+
+    @ChildEntityComparison
+    private AddressModel address;
+```
+| Expected    | Actual  | Comparison Result|
+| ----------- | ----------- |-------|
+| ```model.setAddress(new AddressModel("street 1"))```| ```model.setAddress(new AddressModel("street 1"))```|Passed|
+| ```model.setAddress(new AddressModel("street 1"))```| ```model.setAddress(new AddressModel("other address 1"))```|Failed|
 
 # ChildEntityListComparison
-For lists - the following annotation can be used: `@ChildEntityListComparison`, this will compare generic lists, either of primitive types or models.
+Child Entity List comparison allows for model based comparison of lists
 
+| Annotation  | Yaml Strategy Name  | 
+| ----------- | -------             |
+|```@ChildEntityListComparison```| ChildEntityListComparison| 
+
+You can customize the strategy using the parameters:
+| Parameter  | type  | default | note |
+| ----------- | ------- | ---- | ---- |
+| ordered  | boolean| true | if set to false - will pass if the same items are present in both expected and actual but in a different order |
+
+Usage example:
+```java
+public class Model {
+
+    @ChildEntityListComparison
+    private List<Contact> contacts;
+```
