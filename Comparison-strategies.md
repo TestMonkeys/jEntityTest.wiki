@@ -6,6 +6,18 @@ If a field has no annotations defining the comparison strategy - a default strat
 # IgnoreComparison
 By annotating a field with '@IgnoreComparison' - the comparison will completely ignore the field. This is useful on fields that are generated during object creation.
 
+Let's look at an example, a Model entity that has a token property, that is updated each time it is retrieved via API, there is no way to know what this value is, and it makes no difference when comparing an expected entity with the actual:
+```java
+public class Model{
+
+  @IgnoreComparison
+  private String token;
+```
+| Expected    | Actual  | Comparison Result|
+| ----------- | ----------- |-------|
+| ```model.setToken("")```      | ```model.setToken("anything")```       |Passed|
+
+
 # StringComparison
 The string comparison strategy allows custom comparison for String fields, specifically it contains three parameters:
 * boolean caseSensitive (default true) - if set to false - will ignore the case while comparing the strings
@@ -13,6 +25,20 @@ The string comparison strategy allows custom comparison for String fields, speci
 * char[] ignoreCharacters (default {}) - will remove any occurance of the specified characters before comparison.
 
 This comparison strategy is useful for cases when the actual field might be altered, to contain newLine characters, or contains additional spaces before or after.
+
+```java
+public class Model{
+
+  @StringComparison
+  private String name;
+```
+|Annotation| Expected    | Actual  | Comparison Result|
+|--| ----------- | ----------- |-------|
+|```@StringComparison```| ```model.setName("John")```      | ```model.setName("john")```       |Failed|
+|```@StringComparison(caseSensitive = false)```| ```model.setName("John")```      | ```model.setName("john")```       |Passed|
+|```@StringComparison(caseSensitive = false, ignoreCharacters = {'\n', '\r'})```| ```model.setName("John")```      | ```model.setName("john\r\n")```       |Passed|
+|```@StringComparison(trim=true)```| ```model.setName("John")```| ```model.setName(" John ")```|Passed|
+
 
 # DateTimeComparison
 DateTime comparison allows setting an allowed delta between the values. This can be useful when checking timestamps created on server, by setting the delta to a few seconds. It can be customized with the following parameters:
