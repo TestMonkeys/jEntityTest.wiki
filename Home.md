@@ -8,4 +8,5 @@ If you need more control, or find yourself needing a custom comparison/validatio
 
 1. [Analysis of different strategies for comparing two objects](https://github.com/TestMonkeys/jEntityTest/wiki/Analysis-of-different-strategies-for-comparing-two-objects)
 2. [Annotation based Model Definition](https://github.com/TestMonkeys/jEntityTest/wiki/Annotation-based-Model-Definition)
-3. [Comparison strategies](https://github.com/TestMonkeys/jEntityTest/wiki/Comparison-strategies)
+3. [YAML based Model Definition](https://github.com/TestMonkeys/jEntityTest/wiki/YAML-based-Model-Definition)
+4. [Comparison strategies](https://github.com/TestMonkeys/jEntityTest/wiki/Comparison-strategies)
