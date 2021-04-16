@@ -43,6 +43,8 @@ To load the model - use the following snippet as an example:
 InputStream inputStream = this.getClass()
                 .getClassLoader()
                 .getResourceAsStream("yamlComparisonModels/person.yaml");
-        EntityComparatorContext.getInstance().defineComparisonModel(inputStream);
-        inputStream.close();
+        
+EntityComparatorContext.getInstance().defineComparisonModel(inputStream);
+        
+inputStream.close();
 ```
