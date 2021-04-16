@@ -75,6 +75,18 @@ You can customize the strategy using the parameters:
 | delta | int| 0 | maximum allowed difference between the actual and expected time |
 | unit| ChronoUnit | NANOS | time difference measuring unit, for yaml model the enum value should be used, like SECONDS, MINUTES, etc.. |
 
+The following example shows a model where we accept a bit of a time difference between two entity values:
+```java
+public class Model {
+
+    @DateTimeComparison(delta = 5, unit = ChronoUnit.SECONDS)
+    private LocalDateTime createdAt;
+```
+| Expected    | Actual  | Comparison Result|
+| ----------- | ----------- |-------|
+| ```model.createdAt(LocalDateTime.now())```| ```model.createdAt(LocalDateTime.now().plusSeconds(4))```|Passed|
+| ```model.createdAt(LocalDateTime.now())```| ```model.createdAt(LocalDateTime.now().plusSeconds(6))```|Failed|
+
 # ChildEntityComparison
 In case the model contains a field that is itself a model - it must be annotated with `@ChildEntityComparison` so that JEntityTest can pick it up for comparison. In case the annotation is lacking - it will be compared by the standard equals method.
 
