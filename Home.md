@@ -10,3 +10,4 @@ If you need more control, or find yourself needing a custom comparison/validatio
 2. [Annotation based Model Definition](https://github.com/TestMonkeys/jEntityTest/wiki/Annotation-based-Model-Definition)
 3. [YAML based Model Definition](https://github.com/TestMonkeys/jEntityTest/wiki/YAML-based-Model-Definition)
 4. [Comparison strategies](https://github.com/TestMonkeys/jEntityTest/wiki/Comparison-strategies)
+5. [Creating a custom strategy](https://github.com/TestMonkeys/jEntityTest/wiki/Creating-a-custom-strategy)
